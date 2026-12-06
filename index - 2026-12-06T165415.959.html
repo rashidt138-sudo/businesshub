@@ -1,0 +1,469 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Local Business Directory</title><script src="https://cdn.tailwindcss.com/3.4.17"></script><script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js"></script><style>
+:root{--bg:#f8fafc;--card:#fff;--bd:#e2e8f0;--tx:#0f172a;--mu:#64748b;--ac:#0f766e;--on:#fff;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f172a;--card:#1e293b;--bd:#334155;--tx:#f1f5f9;--mu:#94a3b8;--ac:#2dd4bf;--on:#04201d;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f172a;--card:#1e293b;--bd:#334155;--tx:#f1f5f9;--mu:#94a3b8;--ac:#2dd4bf;--on:#04201d;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--card);z-index:30}
+.mu{color:var(--mu)}
+.inp{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:.6rem .75rem;color:var(--tx);font-size:16px;width:100%}
+.card{position:relative;overflow:hidden;background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px;content-visibility:auto;contain-intrinsic-size:auto 230px}
+.pill{flex:none;border:1px solid var(--bd);background:var(--card);border-radius:999px;padding:6px 12px;font-size:13px;white-space:nowrap}
+.pill.on{background:var(--ac);border-color:var(--ac);color:var(--on)}
+.tag{display:inline-flex;align-items:center;gap:3px;font-size:12px;padding:2px 8px;border-radius:999px;background:var(--bg);border:1px solid var(--bd);color:var(--mu)}
+.vb{display:inline-flex;align-items:center;gap:3px;font-size:12px;color:var(--ac);font-weight:600}
+.rt{font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:#fbbf24;color:#451a03}
+.ftd{font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:#7c3aed;color:#fff}
+.op{font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;color:#fff}.op.on{background:#15803d}.op.off{background:#b91c1c}
+.rib{position:absolute;top:10px;right:0;z-index:1;display:flex;align-items:center;gap:4px;max-width:70%;background:#dc2626;color:#fff;font-size:11px;font-weight:700;padding:3px 10px 3px 8px;border-radius:999px 0 0 999px}
+.rib span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.av{position:relative;flex:none;border-radius:50%;overflow:hidden;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700}
+.av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#fff}
+.acts{display:flex;gap:6px;margin-top:12px}
+.act{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:8px 2px;border-radius:10px;border:1px solid var(--bd);font-size:11px;font-weight:500;text-decoration:none;color:var(--tx);background:var(--card)}
+.act.wa{background:#15803d;border-color:#15803d;color:#fff}
+.acts.big{flex-wrap:wrap}.acts.big .act{flex:1 1 30%;flex-direction:row;gap:6px;padding:11px 6px;font-size:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 14px;border-radius:10px;font-weight:600;font-size:14px;background:var(--ac);color:var(--on)}
+.btn.sec{background:var(--card);color:var(--tx);border:1px solid var(--bd)}
+.stat{border:1px solid var(--bd);border-radius:12px;padding:8px;text-align:center}.stat b{display:block;font-size:20px}.stat span{font-size:11px;color:var(--mu)}
+.no-sb{scrollbar-width:none}.no-sb::-webkit-scrollbar{display:none}
+/* ===== Design & Appearance Studio (defaults = Classic Teal / Grid / Standard / System: no rules apply) ===== */
+:root{--sh:0 1px 2px rgba(15,23,42,.05),0 4px 8px rgba(15,23,42,.05),0 12px 24px rgba(15,23,42,.08),0 24px 48px rgba(15,23,42,.06);--wat:#15803d}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--sh:0 1px 2px rgba(0,0,0,.3),0 6px 12px rgba(0,0,0,.3),0 16px 32px rgba(0,0,0,.35);--wat:#4ade80}}
+:root[data-theme="dark"]{--sh:0 1px 2px rgba(0,0,0,.3),0 6px 12px rgba(0,0,0,.3),0 16px 32px rgba(0,0,0,.35);--wat:#4ade80}
+:root[data-palette="indigo"]{--ac:#4338ca}
+:root[data-palette="indigo"][data-theme="dark"]{--ac:#818cf8;--on:#0b1220}
+@media(prefers-color-scheme:dark){:root[data-palette="indigo"]:not([data-theme="light"]){--ac:#818cf8;--on:#0b1220}}
+:root[data-palette="emerald"]{--ac:#047857}
+:root[data-palette="emerald"][data-theme="dark"]{--ac:#34d399;--on:#0b1220}
+@media(prefers-color-scheme:dark){:root[data-palette="emerald"]:not([data-theme="light"]){--ac:#34d399;--on:#0b1220}}
+:root[data-palette="orange"]{--ac:#ea580c}
+:root[data-palette="orange"][data-theme="dark"]{--ac:#fb923c;--on:#0b1220}
+@media(prefers-color-scheme:dark){:root[data-palette="orange"]:not([data-theme="light"]){--ac:#fb923c;--on:#0b1220}}
+:root[data-palette="crimson"]{--ac:#be123c}
+:root[data-palette="crimson"][data-theme="dark"]{--ac:#fb7185;--on:#0b1220}
+@media(prefers-color-scheme:dark){:root[data-palette="crimson"]:not([data-theme="light"]){--ac:#fb7185;--on:#0b1220}}
+:root[data-palette="gold"]{--ac:#b45309}
+:root[data-palette="gold"][data-theme="dark"]{--ac:#fbbf24;--on:#0b1220}
+@media(prefers-color-scheme:dark){:root[data-palette="gold"]:not([data-theme="light"]){--ac:#fbbf24;--on:#0b1220}}
+:root[data-palette="ocean"]{--ac:#0369a1}
+:root[data-palette="ocean"][data-theme="dark"]{--ac:#38bdf8;--on:#0b1220}
+@media(prefers-color-scheme:dark){:root[data-palette="ocean"]:not([data-theme="light"]){--ac:#38bdf8;--on:#0b1220}}
+:root[data-palette="slate"]{--ac:#334155}
+:root[data-palette="slate"][data-theme="dark"]{--ac:#94a3b8;--on:#0b1220}
+@media(prefers-color-scheme:dark){:root[data-palette="slate"]:not([data-theme="light"]){--ac:#94a3b8;--on:#0b1220}}
+
+/* typography */
+body[data-font="rounded"]{--ff:"Nunito",ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,-apple-system,sans-serif;font-family:var(--ff)}
+body[data-font="editorial"]{--ff:"Source Serif 4",Georgia,"Times New Roman",serif;--fh:"Playfair Display",Georgia,"Times New Roman",serif;font-family:var(--ff)}
+body[data-font="rounded"] :is(.inp,button,select,input),body[data-font="editorial"] :is(.inp,button,select,input){font-family:inherit}
+body[data-font="editorial"] :is(h1,h2,h3,h4){font-family:var(--fh)}
+.cvr,.tg{display:none}
+/* ---- layout: compact list ---- */
+#grid[data-layout="list"]{grid-template-columns:minmax(0,1fr);gap:8px}
+#grid[data-layout="list"] .card{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"m a" "o o";align-items:center;column-gap:10px;padding:10px 12px;border-radius:14px;contain-intrinsic-size:auto 66px}
+#grid[data-layout="list"] .card>img[data-k="banner"],#grid[data-layout="list"] .cd{display:none!important}
+#grid[data-layout="list"] .ch{grid-area:m;align-items:center;min-width:0}
+#grid[data-layout="list"] .av{width:44px!important;height:44px!important;font-size:17px!important}
+#grid[data-layout="list"] h3{font-size:15px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#grid[data-layout="list"] .cb{margin-top:3px;gap:3px 6px}
+#grid[data-layout="list"] .tag{background:none;border:0;padding:0;font-size:12px}#grid[data-layout="list"] .tag svg{display:none}#grid[data-layout="list"] .tag+.tag::before{content:"·";margin-right:3px}
+#grid[data-layout="list"] .acts{grid-area:a;margin:0;gap:6px}
+#grid[data-layout="list"] .act{flex:none;width:36px;height:36px;padding:0;border-radius:50%}
+#grid[data-layout="list"] .act .lb,#grid[data-layout="list"] .act.ig,#grid[data-layout="list"] .act[data-sh]{display:none}
+#grid[data-layout="list"] .rib{grid-area:o;position:static;justify-self:start;margin-top:6px;max-width:100%;border-radius:999px;padding:2px 10px 2px 8px}
+@media(max-width:639px){#grid[data-layout="list"] .vb{font-size:0;gap:0}#grid[data-layout="list"] .ftd{font-size:0;padding:0;background:none}#grid[data-layout="list"] .ftd::after{content:"★";font-size:12px;color:#7c3aed}#grid[data-layout="list"] .op{font-size:0;padding:0;width:8px;height:8px}}
+/* ---- layout: visual showcase ---- */
+#grid[data-layout="showcase"]{gap:18px}
+#grid[data-layout="showcase"] .card{border:0;border-radius:20px;padding:14px 16px 16px;box-shadow:0 10px 30px -10px rgba(15,23,42,.35),0 2px 6px rgba(15,23,42,.08)}
+#grid[data-layout="showcase"] .card>img[data-k="banner"]{height:140px!important;width:calc(100% + 32px)!important;margin:-14px -16px 12px!important}
+#grid[data-layout="showcase"] .card:not(:has(>img[data-k="banner"]))::before{content:"";display:block;height:140px;margin:-14px -16px 12px;background:linear-gradient(135deg,var(--ac),color-mix(in srgb,var(--ac) 55%,#000))}
+#grid[data-layout="showcase"] .rib{top:14px;left:14px;right:auto;max-width:calc(100% - 28px);border-radius:999px;padding:5px 12px 5px 9px;font-size:12px;box-shadow:0 4px 10px rgba(220,38,38,.4)}
+#grid[data-layout="showcase"] .av{width:60px!important;height:60px!important;font-size:23px!important;margin-top:-34px;border:3px solid var(--card)}
+#grid[data-layout="showcase"] .ch{align-items:flex-start}#grid[data-layout="showcase"] h3{font-size:17px;font-weight:700}
+#grid[data-layout="showcase"] .acts{flex-wrap:wrap;gap:8px;margin-top:14px}
+#grid[data-layout="showcase"] .act{flex:1 1 30%;flex-direction:row;gap:6px;border-radius:999px;padding:10px 8px;font-size:12.5px;font-weight:700;border-width:1.5px}
+#grid[data-layout="showcase"] .act.ph{background:var(--ac);border-color:var(--ac);color:var(--on)}
+/* ---- layout: soft elevated ---- */
+#grid[data-layout="soft"]{gap:18px}
+#grid[data-layout="soft"] .card{border:0;border-radius:22px;padding:18px;box-shadow:var(--sh);transition:transform .15s}
+@media(hover:hover){#grid[data-layout="soft"] .card:hover{transform:translateY(-2px)}}
+#grid[data-layout="soft"] .card>img[data-k="banner"]{height:112px!important;width:calc(100% + 36px)!important;margin:-18px -18px 14px!important}
+#grid[data-layout="soft"] .rib{top:16px}
+#grid[data-layout="soft"] .av{width:54px!important;height:54px!important;font-size:20px!important;border-radius:18px}
+#grid[data-layout="soft"] .ch{gap:14px}#grid[data-layout="soft"] h3{font-size:17px;font-weight:700}#grid[data-layout="soft"] .cd{margin-top:10px;font-size:14px}
+#grid[data-layout="soft"] .acts{gap:8px;margin-top:16px}
+#grid[data-layout="soft"] .act{border:0;border-radius:14px;padding:10px 2px;font-weight:600;background:color-mix(in srgb,var(--ac) 12%,var(--card));color:var(--ac)}
+#grid[data-layout="soft"] .act.wa{background:color-mix(in srgb,var(--wat) 14%,var(--card));color:var(--wat)}
+/* ---- layout: yellow-pages bordered ---- */
+#grid[data-layout="yellow"]{gap:14px}
+#grid[data-layout="yellow"] .card{border:2px solid var(--ac);border-radius:8px;padding:0}
+#grid[data-layout="yellow"] .card>img[data-k="banner"]{width:100%!important;height:96px!important;margin:0!important;border-bottom:2px solid var(--ac)}
+#grid[data-layout="yellow"] .ch{padding:10px 12px;align-items:center;background:color-mix(in srgb,var(--ac) 11%,var(--card));border-bottom:2px solid var(--ac)}
+#grid[data-layout="yellow"] h3{font-size:16px;font-weight:700}#grid[data-layout="yellow"] .tag,#grid[data-layout="yellow"] .rt,#grid[data-layout="yellow"] .ftd,#grid[data-layout="yellow"] .op{border-radius:4px}
+#grid[data-layout="yellow"] .cd{margin:10px 12px 0}
+#grid[data-layout="yellow"] .acts{margin:10px 12px 12px;padding-top:10px;border-top:1px dashed var(--bd)}
+#grid[data-layout="yellow"] .act{border:2px solid var(--bd);border-radius:6px;font-weight:600}#grid[data-layout="yellow"] .act.wa{border-color:#15803d}
+/* ---- header: branded accent ---- */
+body[data-header="branded"] header{background:var(--ac)!important;border-color:transparent!important;border-radius:0 0 22px 22px;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+body[data-header="branded"]::before{background:var(--ac)}
+body[data-header="branded"] #title,body[data-header="branded"] #adminBtn,body[data-header="branded"] .tg{color:var(--on)}
+body[data-header="branded"] .tg:not(:empty){display:block;font-size:12px;line-height:1.2;opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body[data-header="branded"] #cta{background:var(--on);color:var(--ac)}
+body[data-header="branded"] .hr2{background:var(--card);border-radius:16px;padding:5px;box-shadow:0 8px 22px -6px rgba(0,0,0,.35)}
+body[data-header="branded"] .hr2 .inp{border-color:transparent;background:var(--bg)}
+body[data-header="branded"] .pill{background:color-mix(in srgb,var(--on) 16%,transparent);border-color:color-mix(in srgb,var(--on) 35%,transparent);color:var(--on)}
+body[data-header="branded"] .pill.on{background:var(--on);border-color:var(--on);color:var(--ac)}
+body[data-header="branded"] #pills>span{border-left-color:color-mix(in srgb,var(--on) 35%,transparent)!important}
+/* ---- header: compact one-row ---- */
+body[data-header="compact"] #hdr{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding-top:6px;padding-bottom:4px}
+body[data-header="compact"] .hr1,body[data-header="compact"] .hr2{display:contents}
+body[data-header="compact"] .ttl{order:1;flex:0 1 24%}body[data-header="compact"] #title{font-size:15px;line-height:20px}
+body[data-header="compact"] .sw{order:2;flex:1 1 0;min-width:0}
+body[data-header="compact"] #loc{order:3;flex:0 0 78px;width:auto!important;padding-left:.5rem;padding-right:.25rem}
+body[data-header="compact"] #cta{order:4}body[data-header="compact"] #adminBtn{order:5;padding:6px}
+body[data-header="compact"] #pills{order:6;flex:0 0 100%;margin-top:0}body[data-header="compact"] .pill{padding:4px 10px;font-size:12.5px}
+@media(max-width:639px){body[data-header="compact"] #cta{display:none!important}}
+@media(min-width:640px){body[data-header="compact"] .ttl{flex:0 1 auto;max-width:34%}body[data-header="compact"] #title{font-size:18px}body[data-header="compact"] #loc{flex-basis:190px}}
+/* ---- studio panel ---- */
+.dgrp{margin-top:14px}.dgrp h4{font-size:13px;font-weight:600;margin-bottom:6px}
+.dopt{display:flex;align-items:center;gap:10px;text-align:left;padding:9px 10px;border:1.5px solid var(--bd);border-radius:12px;background:var(--card);font-size:13px;font-weight:600;color:var(--tx);min-width:0;cursor:pointer}
+.dopt small{display:block;font-size:11px;font-weight:400;color:var(--mu)}
+.dopt.sel{border-color:var(--ac);box-shadow:0 0 0 1px var(--ac)}
+.dopt svg{flex:none;color:var(--mu)}.dopt.sel svg{color:var(--ac)}
+.dopt:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.dsw{flex:none;width:24px;height:24px;border-radius:50%;border:1px solid rgba(0,0,0,.2)}
+</style></head><body data-layout="grid" data-header="standard" data-font="system"><div id="root">
+<header class="sticky z-20 border-b" style="top:env(safe-area-inset-top,0px);background:var(--card);border-color:var(--bd)">
+ <div id="hdr" class="max-w-5xl mx-auto px-3 pt-3 pb-2">
+  <div class="hr1 flex items-center gap-2">
+   <div class="ttl flex-1 min-w-0"><h1 id="title" class="font-bold text-lg truncate">Local Business Directory</h1><p id="tagline" class="tg"></p></div>
+   <a id="cta" class="btn" style="display:none;padding:6px 10px;font-size:12px" target="_blank" rel="noopener"><i data-lucide="plus" class="w-3.5 h-3.5"></i>List your business</a>
+   <button id="adminBtn" class="p-2 rounded-lg mu" aria-label="Admin"><i data-lucide="settings" class="w-5 h-5"></i></button>
+  </div>
+  <div class="hr2 mt-2 flex gap-2">
+   <div class="sw relative flex-1"><i data-lucide="search" class="w-4 h-4 absolute left-3 top-3.5 mu"></i><input id="q" type="search" placeholder="Search name, category, place, services" class="inp" style="padding-left:2.2rem"></div>
+   <select id="loc" class="inp" style="width:38%"></select>
+  </div>
+  <div id="pills" class="flex gap-2 overflow-x-auto mt-2 pb-1 no-sb"></div>
+ </div>
+</header>
+<main class="max-w-5xl mx-auto px-3 py-3">
+ <section id="admin" class="hidden card mb-4 space-y-3" style="content-visibility:visible">
+  <div class="flex items-center gap-2 font-semibold"><i data-lucide="shield-check" class="w-4 h-4"></i>Admin</div>
+  <label id="drop" class="block text-center border-2 border-dashed rounded-2xl p-6 cursor-pointer" style="border-color:var(--bd)">
+   <i data-lucide="upload" class="w-8 h-8 mx-auto"></i>
+   <div class="font-semibold mt-1">Tap to upload Excel / CSV</div>
+   <div class="text-xs mu">.xlsx, .xls or .csv · or drop a file here</div>
+   <input id="file" type="file" accept=".xlsx,.xls,.csv" class="hidden">
+  </label>
+  <div id="msg" class="text-sm"></div>
+  <div id="sum"></div>
+  <div class="grid gap-2 sm:grid-cols-2">
+   <input id="siteTitle" class="inp" placeholder="Directory title">
+   <input id="waNum" class="inp" inputmode="tel" placeholder="Your WhatsApp number (for List Your Business)">
+  </div>
+  <details id="dsn" class="rounded-2xl border p-3" style="border-color:var(--bd)">
+   <summary class="font-semibold cursor-pointer"><i data-lucide="palette" class="w-4 h-4 inline mr-1" style="vertical-align:-2px"></i>Design &amp; Appearance</summary>
+   <div id="dsnBody"></div>
+  </details>
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+   <button id="tpl" class="btn sec"><i data-lucide="file-spreadsheet" class="w-4 h-4"></i>Download sample template</button>
+   <button id="exp" class="btn"><i data-lucide="globe" class="w-4 h-4"></i>Export live website (.html)</button>
+  </div>
+  <div id="lists"></div>
+ </section>
+ <div id="grid" data-layout="grid" class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3"></div>
+ <div id="more" class="text-center py-5"></div>
+ <footer id="foot" class="text-center text-xs mu pb-6"></footer>
+</main>
+<div id="sheet" class="hidden fixed inset-0 z-40">
+ <div id="bk" class="absolute inset-0" style="background:rgba(0,0,0,.55)"></div>
+ <div id="sp" class="absolute bottom-0 inset-x-0 mx-auto max-w-xl rounded-t-3xl overflow-y-auto" style="max-height:90vh;background:var(--card)"></div>
+</div>
+</div><script>window.__DIR__={"title":"Local Business Directory","wa":"","cfg":{"title":"Local Business Directory","wa":"","theme":"teal","customColor":"","mode":"auto","layout":"grid","header":"standard","font":"system","tagline":""},"recs":[{"n":"Atless Fashion","c":"Textiles & Fashion","l":"Nilambur","p":"919946122215","w":"919946122215","i":"","d":"Men's & Women's Trendy Wear, Casuals & Festive Collections (Minarvapadi)","lg":"","bn":"","r":4.9,"rv":1700,"mp":"https://www.google.com/maps/place//data=!4m2!3m1!19sChIJpRugLbw7pjsRA22v_AkCwfA","tm":"09:00-21:00","of":"","g":[],"ft":true,"v":true,"st":false,"exp":"2027-01-06"},{"n":"myG Digital Hub Nilambur","c":"Electronics & Mobile","l":"Nilambur","p":"917034775544","w":"917034775544","i":"","d":"Smartphones, Home Appliances, TVs, Laptops & EMI Offers (Ooty Rd, Chandakkunnu)","lg":"","bn":"","r":4.8,"rv":5100,"mp":"https://www.google.com/maps/place//data=!4m2!3m1!19sChIJJ89RuOU7pjsRPk-5Jv7o6FM","tm":"09:30-21:30","of":"","g":[],"ft":true,"v":true,"st":false,"exp":"2027-01-06"},{"n":"Maharani Silks","c":"Textiles & Fashion","l":"Nilambur","p":"914931222222","w":"914931222222","i":"","d":"Wedding Sarees, Family Textiles, Kids & Ethnic Wear (Kovilakam Rd)","lg":"","bn":"","r":4.7,"rv":2300,"mp":"https://www.google.com/maps/place//data=!4m2!3m1!19sChIJ9WTjyHc7pjsRSKK8nuoevFc","tm":"10:00-21:30","of":"","g":[],"ft":true,"v":true,"st":false,"exp":"2027-01-06"},{"n":"Cafe Latte","c":"Restaurant & Cafe","l":"Nilambur","p":"919495193998","w":"919495193998","i":"","d":"Specialty Coffee, Burgers, Continental Snacks, Dine-in & Takeaway (Opp. Teak Museum)","lg":"","bn":"","r":4.7,"rv":558,"mp":"https://www.google.com/maps/place//data=!4m2!3m1!19sChIJITtYoLQ9pjsRP5j668lgShc","tm":"12:00-23:00","of":"","g":[],"ft":true,"v":true,"st":false,"exp":"2027-01-06"},{"n":"Carrefresh Hypermart","c":"Supermarket & Grocery","l":"Edakkara","p":"917510808686","w":"917510808686","i":"","d":"Groceries, Fresh Fruits & Vegetables, Household & Bakery Items (Dubai Mall)","lg":"","bn":"","r":4.1,"rv":238,"mp":"https://www.google.com/maps/place//data=!4m2!3m1!19sChIJfxk0xJgjpjsRQxiQuYvZrrE","tm":"07:00-23:59","of":"","g":[],"ft":true,"v":true,"st":false,"exp":"2027-01-06"},{"n":"Originals Opticals","c":"Optical & Lifestyle","l":"Perinthalmanna","p":"917902600222","w":"917902600222","i":"","d":"Prescription Eyeglasses, Blue-Cut Lenses & Luxury Eyewear (Opp. Kalyan Silks)","lg":"","bn":"","r":5,"rv":317,"mp":"https://www.google.com/maps/place//data=!4m2!3m1!19sChIJSwCTxkHNpzsRSJEOh1lpnqU","tm":"09:30-21:30","of":"","g":[],"ft":false,"v":true,"st":false,"exp":"2027-01-06"},{"n":"Good Sight Opticals","c":"Optical & Lifestyle","l":"Perinthalmanna","p":"919562000866","w":"919562000866","i":"","d":"Computerized Eye Testing, Branded Frames, Sunglasses & Contact Lenses (Near Market City)","lg":"","bn":"","r":5,"rv":167,"mp":"https://www.google.com/maps/place//data=!4m2!3m1!19sChIJR1hvIgXNpzsRPmGqdmLGEto","tm":"09:30-21:00","of":"","g":[],"ft":false,"v":true,"st":false,"exp":"2027-01-06"},{"n":"Lush Beauty Lounge & Makeup Studio","c":"Beauty & Salon","l":"Nilambur","p":"918606206641","w":"918606206641","i":"","d":"HD Bridal Makeup, Hair Spa, Skin Care for Ladies & Kids (Chandakkunnu)","lg":"","bn":"","r":5,"rv":89,"mp":"https://www.google.com/maps/place//data=!4m2!3m1!19sChIJxeymid47pjsRipchS1qZ2aY","tm":"09:30-18:00","of":"","g":[],"ft":false,"v":true,"st":false,"exp":"2027-01-06"},{"n":"Lenzora Opticals Angadippuram","c":"Optical & Lifestyle","l":"Perinthalmanna","p":"919061680901","w":"919061680901","i":"https://instagram.com/lenzora_opticals","d":"Eye Clinic, Spectacles, Kids Frames & Lens Fitting (Angadipuram)","lg":"","bn":"","r":5,"rv":24,"mp":"https://www.google.com/maps/place//data=!4m2!3m1!19sChIJLwHjBgDNpzsRd-BaIqb-Mz0","tm":"08:30-21:30","of":"","g":[],"ft":false,"v":true,"st":false,"exp":"2027-01-06"},{"n":"Servo Tech Automobile Workshop","c":"Auto & Workshop","l":"Manjeri","p":"919946005251","w":"919946005251","i":"","d":"Car Mechanical Work, Periodic Maintenance & Brake Service (Cherani)","lg":"","bn":"","r":5,"rv":13,"mp":"https://www.google.com/maps/place//data=!4m2!3m1!19sChIJNTPjiYQ3pjsRD25UNZRwETQ","tm":"09:00-18:00","of":"","g":[],"ft":false,"v":true,"st":false,"exp":"2027-01-06"},{"n":"KM CAR AC Workshop","c":"Auto & Workshop","l":"Manjeri","p":"919895733383","w":"919895733383","i":"","d":"Car Air Conditioning Repair, Gas Refilling & Compressor Service","lg":"","bn":"","r":5,"rv":3,"mp":"https://www.google.com/maps/place//data=!4m2!3m1!19sChIJpZC6eAA3pjsRvUzkDyaOFCU","tm":"09:00-19:00","of":"","g":[],"ft":false,"v":true,"st":false,"exp":"2027-01-06"},{"n":"Fathima Beauty Parlour","c":"Beauty & Salon","l":"Nilambur","p":"919446925559","w":"919446925559","i":"","d":"Bridal Makeup, Facial, Hair Styling & Threading (Malabar Shopping Complex)","lg":"","bn":"","r":4.9,"rv":108,"mp":"https://www.google.com/maps/place//data=!4m2!3m1!19sChIJp5HSm507pjsR5awnCfwA5GI","tm":"09:30-19:00","of":"","g":[],"ft":false,"v":true,"st":false,"exp":"2027-01-06"},{"n":"Clasy Home Furnishings","c":"Furniture & Decor","l":"Perinthalmanna","p":"919447255404","w":"919447255404","i":"","d":"Curtains, Blinds, Mattresses, Carpets & Home Decor (Valiyangadi)","lg":"","bn":"","r":4.9,"rv":91,"mp":"https://www.google.com/maps/place//data=!4m2!3m1!19sChIJIdJvgirNpzsR2s0uJ4T8ZK0","tm":"09:00-20:00","of":"","g":[],"ft":false,"v":true,"st":false,"exp":"2027-01-06"},{"n":"Hairship Nilambur","c":"Beauty & Salon","l":"Nilambur","p":"919846969888","w":"919846969888","i":"","d":"Unisex Hair Cut, Keratin Treatment, Grooming & Styling (Chandakkunnu)","lg":"","bn":"","r":4.9,"rv":51,"mp":"https://www.google.com/maps/place//data=!4m2!3m1!19sChIJezE0yqQ7pjsRTpm0LWjbejg","tm":"09:00-21:00","of":"","g":[],"ft":false,"v":true,"st":false,"exp":"2027-01-06"},{"n":"IN HOME Furniture Perinthalmanna","c":"Furniture & Decor","l":"Perinthalmanna","p":"918281820487","w":"918281820487","i":"","d":"Sofa Sets, Dining Tables, Cots, Wardrobes & Custom Home Interiors (KSHB Colony)","lg":"","bn":"","r":4.9,"rv":23,"mp":"https://www.google.com/maps/place//data=!4m2!3m1!19sChIJK2d1SEXNpzsRS7xToVsKzr4","tm":"09:00-21:00","of":"","g":[],"ft":false,"v":true,"st":false,"exp":"2027-01-06"},{"n":"Savidham Cafe Manjeri","c":"Restaurant & Cafe","l":"Manjeri","p":"917907936084","w":"917907936084","i":"","d":"Traditional Kerala Breakfast, Tea, Snacks & Homely Meals (Thurakkal)","lg":"","bn":"","r":4.8,"rv":455,"mp":"https://www.google.com/maps/place//data=!4m2!3m1!19sChIJOXFtagA3pjsRQkem0CqlNlg","tm":"07:30-21:45","of":"","g":[],"ft":false,"v":true,"st":false,"exp":"2027-01-06"},{"n":"Vishal Mega Mart Malappuram","c":"Textiles & Fashion","l":"Malappuram","p":"919895722994","w":"919895722994","i":"","d":"Affordable Apparel, Kids Wear, Footwear & Home Essentials (Up Hill)","lg":"","bn":"","r":4.8,"rv":108,"mp":"https://www.google.com/maps/place//data=!4m2!3m1!19sChIJZ0aRx0dLpjsRUuWiPoJTc2g","tm":"10:00-22:00","of":"","g":[],"ft":false,"v":true,"st":false,"exp":"2027-01-06"},{"n":"LWF Furnitures & Home Decor","c":"Furniture & Decor","l":"Perinthalmanna","p":"919846439194","w":"919846439194","i":"","d":"Wooden Furniture, Office Chairs, Wall Decor & Living Room Sets (Akaparamba)","lg":"","bn":"","r":4.8,"rv":27,"mp":"https://www.google.com/maps/place//data=!4m2!3m1!19sChIJUdbcUkAzpjsR7jxmE4MQB0s","tm":"08:30-17:30","of":"","g":[],"ft":false,"v":true,"st":false,"exp":"2027-01-06"},{"n":"Qasr Laban Nilambur","c":"Bakery & Food","l":"Nilambur","p":"918590167921","w":"918590167921","i":"","d":"Arabian Desserts, Milk Cakes, Shakes, Sweets (Kodathippadi)","lg":"","bn":"","r":4.8,"rv":6,"mp":"https://www.google.com/maps/place//data=!4m2!3m1!19sChIJF65jqeo7pjsRNAqqL3trNSo","tm":"14:00-23:59","of":"","g":[],"ft":false,"v":true,"st":false,"exp":"2027-01-06"},{"n":"Deeptham Electricals","c":"Hardware & Electrical","l":"Nilambur","p":"919446242841","w":"919446242841","i":"","d":"LED Lights, Wires, Switches, Fans & Electrical Supplies (Govt Hospital Rd)","lg":"","bn":"","r":4.8,"rv":4,"mp":"https://www.google.com/maps/place//data=!4m2!3m1!19sChIJD6ID_qM7pjsRXu2RK-22rGA","tm":"09:00-19:30","of":"","g":[],"ft":false,"v":true,"st":false,"exp":"2027-01-06"},{"n":"Shobhika Weddings Nilambur","c":"Textiles & Fashion","l":"Nilambur","p":"918593900090","w":"918593900090","i":"","d":"Bridal Collections, Silk Sarees, Gents & Kids Fashion (Chandakkunnu)","lg":"","bn":"","r":4.7,"rv":1900,"mp":"https://www.google.com/maps/place//data=!4m2!3m1!19sChIJ23IhPL47pjsRuDcYRZtqeYw","tm":"09:00-21:00","of":"","g":[],"ft":false,"v":true,"st":false,"exp":"2027-01-06"},{"n":"Elega Signature Salon","c":"Beauty & Salon","l":"Nilambur","p":"919562338883","w":"919562338883","i":"","d":"Premium Hair & Skin Salon, Bridal Packages & Grooming (UA Plaza, Chandakkunnu)","lg":"","bn":"","r":4.7,"rv":280,"mp":"https://www.google.com/maps/place//data=!4m2!3m1!19sChIJGzmFE9s7pjsRhPnycD5b_Rs","tm":"09:30-22:00","of":"","g":[],"ft":false,"v":true,"st":false,"exp":"2027-01-06"},{"n":"SHAWL CLUB NILAMBUR","c":"Textiles & Fashion","l":"Nilambur","p":"916282260069","w":"916282260069","i":"https://instagram.com/paris_nilambur","d":"Designer Shawls, Scarves, Hijabs & Ladies Accessories (Janathapadi)","lg":"","bn":"","r":4.7,"rv":23,"mp":"https://www.google.com/maps/place//data=!4m2!3m1!19sChIJ7xHcTwA7pjsRQkLPi736bL4","tm":"10:00-21:00","of":"","g":[],"ft":false,"v":true,"st":false,"exp":"2027-01-06"},{"n":"Malabar Electricals & Plumbing","c":"Hardware & Electrical","l":"Nilambur","p":"918086897963","w":"918086897963","i":"","d":"PVC Pipes, Bathroom Fittings, Switches & House Wiring Items (Chandakunnu)","lg":"","bn":"","r":4.7,"rv":6,"mp":"https://www.google.com/maps/place//data=!4m2!3m1!19sChIJ64QEA8E7pjsRWTbKiStRW3k","tm":"09:00-21:00","of":"","g":[],"ft":false,"v":true,"st":false,"exp":"2027-01-06"},{"n":"GULFOWN DIGITAL HUB NILAMBUR","c":"Electronics & Mobile","l":"Nilambur","p":"917034111193","w":"917034111193","i":"","d":"Mobile Phones, Gadgets, Smartwatches & Repair Services (Chandakkunnu)","lg":"","bn":"","r":4.6,"rv":660,"mp":"https://www.google.com/maps/place//data=!4m2!3m1!19sChIJt4Mf7Sw7pjsRe1bZ1XoyAPk","tm":"09:30-21:30","of":"","g":[],"ft":false,"v":true,"st":false,"exp":"2027-01-06"},{"n":"Samsung Experience Store Nilambur","c":"Electronics & Mobile","l":"Nilambur","p":"914931226255","w":"914931226255","i":"","d":"Samsung Galaxy Smartphones, Tablets, Wearables & Official Accessories","lg":"","bn":"","r":4.5,"rv":26,"mp":"https://www.google.com/maps/place//data=!4m2!3m1!19sChIJZ-jtoWI7pjsRJlBMzHXJuVQ","tm":"10:00-21:00","of":"","g":[],"ft":false,"v":true,"st":false,"exp":"2027-01-06"},{"n":"Madari Store","c":"Hardware & Electrical","l":"Nilambur","p":"919747319258","w":"919747319258","i":"","d":"Hardware Tools, Paints, Plumbing & Building Materials (Mukkatta)","lg":"","bn":"","r":4.5,"rv":13,"mp":"https://www.google.com/maps/place//data=!4m2!3m1!19sChIJjYqQVWY7pjsRoCrV4LqTdcE","tm":"08:30-20:00","of":"","g":[],"ft":false,"v":true,"st":false,"exp":"2027-01-06"},{"n":"Nilambur Medical Stores","c":"Health & Medical","l":"Nilambur","p":"919447515750","w":"919447515750","i":"","d":"Prescription Medicines, Surgical Items & Healthcare Products (Gudalur Rd)","lg":"","bn":"","r":4.5,"rv":13,"mp":"https://www.google.com/maps/place//data=!4m2!3m1!19sChIJnWhDyXc7pjsRBqn8WSsI0Zc","tm":"09:00-22:00","of":"","g":[],"ft":false,"v":true,"st":false,"exp":"2027-01-06"},{"n":"Image Mobiles & Computers","c":"Electronics & Mobile","l":"Nilambur","p":"919061870001","w":"919061870001","i":"","d":"Smartphones, Laptops, Accessories & Chip-level Service (Minarvapadi)","lg":"","bn":"","r":4.4,"rv":2300,"mp":"https://www.google.com/maps/place//data=!4m2!3m1!19sChIJdQbp_Xo7pjsRSaFYmvmcIyE","tm":"09:00-22:00","of":"","g":[],"ft":false,"v":true,"st":false,"exp":"2027-01-06"},{"n":"JamJoom Hypermarket Malappuram","c":"Supermarket & Grocery","l":"Malappuram","p":"918592044055","w":"918592044055","i":"","d":"Supermarket, Fresh Meat & Fish, Fruits, Bakery & Household Goods (Down Hill)","lg":"","bn":"","r":4.4,"rv":317,"mp":"https://www.google.com/maps/place//data=!4m2!3m1!19sChIJizV8SwBLpjsRjIjaXXsL8cU","tm":"09:00-23:00","of":"","g":[],"ft":false,"v":true,"st":false,"exp":"2027-01-06"},{"n":"Mandi Mahal Edakkara","c":"Restaurant & Cafe","l":"Edakkara","p":"919645888606","w":"919645888606","i":"","d":"Kuzhi Mandi, Al Faham, Shawarma & Arabian Grills","lg":"","bn":"","r":4.4,"rv":100,"mp":"https://www.google.com/maps/place//data=!4m2!3m1!19sChIJnee8eQAjpjsRZX5nmjTNhpU","tm":"12:00-23:45","of":"","g":[],"ft":false,"v":true,"st":false,"exp":"2027-01-06"},{"n":"Smoocho Nilambur","c":"Bakery & Food","l":"Nilambur","p":"919995500037","w":"919995500037","i":"","d":"Ice Creams, Falooda, Thick Shakes & Desserts (Akampadam)","lg":"","bn":"","r":4.4,"rv":43,"mp":"https://www.google.com/maps/place//data=!4m2!3m1!19sChIJ95jLYgA9pjsRHZHcP9m2UkI","tm":"15:30-23:59","of":"","g":[],"ft":false,"v":true,"st":false,"exp":"2027-01-06"},{"n":"TOPSERV AUTO SERVICE","c":"Auto & Workshop","l":"Manjeri","p":"919961099610","w":"919961099610","i":"","d":"Complete Car Care, Wheel Alignment, Painting & Denting (22nd Miles)","lg":"","bn":"","r":4.3,"rv":255,"mp":"https://www.google.com/maps/place//data=!4m2!3m1!19sChIJPSm4uNA1pjsRAmSiJp5xUAQ","tm":"09:30-18:30","of":"","g":[],"ft":false,"v":true,"st":false,"exp":"2027-01-06"},{"n":"Budget Hypermarket Malappuram","c":"Supermarket & Grocery","l":"Malappuram","p":"919567457777","w":"919567457777","i":"","d":"One-Stop Family Shopping, Groceries, Homeware & Fashion (Calicut Rd, Down Hill)","lg":"","bn":"","r":4.2,"rv":2300,"mp":"https://www.google.com/maps/place//data=!4m2!3m1!19sChIJfQMQ7hJLpjsRLYEKZN_DQZs","tm":"08:00-23:00","of":"","g":[],"ft":false,"v":true,"st":false,"exp":"2027-01-06"},{"n":"Budget Hypermarket Manjeri","c":"Supermarket & Grocery","l":"Manjeri","p":"919567857777","w":"919567857777","i":"","d":"Hypermarket Groceries, Crockery, Electronics, Garments & Fresh Produce (Kacherippadi)","lg":"","bn":"","r":4.1,"rv":2400,"mp":"https://www.google.com/maps/place//data=!4m2!3m1!19sChIJGyD8IXg2pjsRA2mmvSV6v2Y","tm":"08:00-22:00","of":"","g":[],"ft":false,"v":true,"st":false,"exp":"2027-01-06"},{"n":"Unions United Bakery","c":"Bakery & Food","l":"Nilambur","p":"914931220283","w":"914931220283","i":"","d":"Fresh Cakes, Kerala Snacks, Breads, Sweets & Cool Drinks","lg":"","bn":"","r":4.1,"rv":968,"mp":"https://www.google.com/maps/place//data=!4m2!3m1!19sChIJXxMZzXc7pjsR87o2CGfEqDE","tm":"09:30-22:30","of":"","g":[],"ft":false,"v":true,"st":false,"exp":"2027-01-06"},{"n":"Malappuram Stores Edakkara","c":"Supermarket & Grocery","l":"Edakkara","p":"914931275488","w":"914931275488","i":"","d":"Wholesale & Retail Grocery, Spices, Rice & Daily Provisions","lg":"","bn":"","r":4.1,"rv":53,"mp":"https://www.google.com/maps/place//data=!4m2!3m1!19sChIJ6QcqPfMipjsR2IQJ4x4Cy0o","tm":"08:00-21:00","of":"","g":[],"ft":false,"v":true,"st":false,"exp":"2027-01-06"},{"n":"BRIGHT LIGHT ELECTRICALS AND PLUMBING","c":"Hardware & Electrical","l":"Nilambur","p":"916238288291","w":"916238288291","i":"","d":"Electrical Fittings, Sanitaryware, Pipes & Plumbing Materials (VK Rd)","lg":"","bn":"","r":4.1,"rv":10,"mp":"https://www.google.com/maps/place//data=!4m2!3m1!19sChIJX0rsesA7pjsRKRQbqdxJo48","tm":"08:30-20:30","of":"","g":[],"ft":false,"v":true,"st":false,"exp":"2027-01-06"},{"n":"Prestige Huts Restaurant","c":"Restaurant & Cafe","l":"Edakkara","p":"919446276666","w":"919446276666","i":"","d":"Multi-Cuisine Family Restaurant, Chinese, Tandoori & Juices (Kalasagar St)","lg":"","bn":"","r":4,"rv":996,"mp":"https://www.google.com/maps/place//data=!4m2!3m1!19sChIJyQrZJpMipjsRX1at80x2NA0","tm":"15:00-23:00","of":"","g":[],"ft":false,"v":true,"st":false,"exp":"2027-01-06"},{"n":"Sign Laban Manjeri","c":"Bakery & Food","l":"Manjeri","p":"919778483812","w":"919778483812","i":"","d":"Egyptian Desserts, Kunafa, Shakes & Sweet Bowls (Rajiv Gandhi Bypass)","lg":"","bn":"","r":4,"rv":287,"mp":"https://www.google.com/maps/place//data=!4m2!3m1!19sChIJx9d4fgA3pjsR_JnmbC4m2Pg","tm":"15:00-23:59","of":"","g":[],"ft":false,"v":true,"st":false,"exp":"2027-01-06"},{"n":"Sigma Electronics Nilambur","c":"Hardware & Electrical","l":"Nilambur","p":"918943350062","w":"918943350062","i":"","d":"Electronic Components, Inverters, Batteries & Electrical Spares (Manalody)","lg":"","bn":"","r":4,"rv":134,"mp":"https://www.google.com/maps/place//data=!4m2!3m1!19sChIJW_a5CXo7pjsRUSQk6tHWdEo","tm":"09:00-21:00","of":"","g":[],"ft":false,"v":true,"st":false,"exp":"2027-01-06"},{"n":"TotalEnergies Quartz Auto Services - Nift Maruthi","c":"Auto & Workshop","l":"Manjeri","p":"919447392711","w":"919447392711","i":"","d":"Multi-brand Car Servicing, Oil Change, Engine Repair & Diagnostics (Mini Bypass)","lg":"","bn":"","r":4,"rv":98,"mp":"https://www.google.com/maps/place//data=!4m2!3m1!19sChIJkQJauAw2pjsRjhIMXIDrTmQ","tm":"09:00-18:00","of":"","g":[],"ft":false,"v":true,"st":false,"exp":"2027-01-06"},{"n":"ESPANSHE - Nilambur","c":"Textiles & Fashion","l":"Nilambur","p":"918891540700","w":"918891540700","i":"","d":"Men's Clothing, Formal & Casual Shirts, Trousers (Jyothipadi)","lg":"","bn":"","r":4,"rv":81,"mp":"https://www.google.com/maps/place//data=!4m2!3m1!19sChIJdQL6cJM7pjsRYatsNdfFkos","tm":"10:00-22:00","of":"","g":[],"ft":false,"v":true,"st":false,"exp":"2027-01-06"},{"n":"Margin Free Market Edakkara","c":"Supermarket & Grocery","l":"Edakkara","p":"919447758478","w":"919447758478","i":"","d":"Discounted Groceries, Provisions, Stationery & Home Essentials (Main Rd)","lg":"","bn":"","r":3.9,"rv":14,"mp":"https://www.google.com/maps/place//data=!4m2!3m1!19sChIJP_lN6-0ipjsREkuAq8gbD3c","tm":"07:20-23:00","of":"","g":[],"ft":false,"v":true,"st":false,"exp":"2027-01-06"},{"n":"Beirut Restaurant & Food Court","c":"Restaurant & Cafe","l":"Edakkara","p":"917770056056","w":"917770056056","i":"","d":"Shawarma, Broasted Chicken, Mandi, Burgers & Food Court Dining (Kalasagar)","lg":"","bn":"","r":3.8,"rv":1600,"mp":"https://www.google.com/maps/place//data=!4m2!3m1!19sChIJueO_-9MjpjsR0ji1stdFxdk","tm":"11:00-23:59","of":"","g":[],"ft":false,"v":true,"st":false,"exp":"2027-01-06"},{"n":"Hotel Minar Edakkara","c":"Restaurant & Cafe","l":"Edakkara","p":"919645100300","w":"919645100300","i":"","d":"Kerala Meals, Biriyani, Porotta, Beef & Family Dining","lg":"","bn":"","r":3.8,"rv":90,"mp":"https://www.google.com/maps/place//data=!4m2!3m1!19sChIJm9uSvu0ipjsRUo2Hyrn_CEQ","tm":"08:30-22:30","of":"","g":[],"ft":false,"v":true,"st":false,"exp":"2027-01-06"},{"n":"Nimmi Medicals","c":"Health & Medical","l":"Nilambur","p":"914931220722","w":"914931220722","i":"","d":"Allopathic Medicines, Baby Care & Wellness Products (Palace Rd)","lg":"","bn":"","r":3.7,"rv":48,"mp":"https://www.google.com/maps/place//data=!4m2!3m1!19sChIJ94QsxXc7pjsRyloKyqCGKTw","tm":"08:00-20:00","of":"","g":[],"ft":false,"v":true,"st":false,"exp":"2027-01-06"},{"n":"Achans Bakery Nilambur","c":"Bakery & Food","l":"Nilambur","p":"916238394828","w":"916238394828","i":"","d":"Birthday Cakes, Pastries, Tea & Bakery Snacks (Manalody)","lg":"","bn":"","r":3.5,"rv":117,"mp":"https://www.google.com/maps/place//data=!4m2!3m1!19sChIJIQt_Wec7pjsRrnxuP-j1wFY","tm":"08:10-22:00","of":"","g":[],"ft":false,"v":true,"st":false,"exp":"2027-01-06"},{"n":"Triveni Super Market Edakkara","c":"Supermarket & Grocery","l":"Edakkara","p":"914931277880","w":"914931277880","i":"","d":"Consumer Cooperative Supermarket, Groceries & Household Supplies (Musliyarangadi)","lg":"","bn":"","r":3.5,"rv":13,"mp":"https://www.google.com/maps/place//data=!4m2!3m1!19sChIJxR0N6e0ipjsRzEVA2LrsotI","tm":"09:00-20:00","of":"","g":[],"ft":false,"v":true,"st":false,"exp":"2027-01-06"},{"n":"PG Medical Trust Hospital","c":"Health & Medical","l":"Nilambur","p":"918547883004","w":"918547883004","i":"","d":"24x7 Emergency Care, Multispecialty Consultation, Lab & Pharmacy (Manalody)","lg":"","bn":"","r":3.3,"rv":86,"mp":"https://www.google.com/maps/place//data=!4m2!3m1!19sChIJOZAVX3Y7pjsR4fU2WhzYj4w","tm":"00:00-23:59","of":"","g":[],"ft":false,"v":true,"st":false,"exp":"2027-01-06"}]};</script><script>
+const ROOT_HTML=(()=>{const r=document.getElementById('root').cloneNode(true),g=r.querySelector('#grid'),b=r.querySelector('#dsnBody');g.removeAttribute('data-layout');g.innerHTML='';if(b)b.innerHTML='';return r.outerHTML})();
+const $=id=>document.getElementById(id);
+const PUBLIC=!!window.__DIR__;
+let recs=[],meta={},cfg={title:'Local Business Directory',wa:'',theme:'teal',customColor:'',mode:'auto',layout:'grid',header:'standard',font:'system',tagline:''},cur=[],shown=0,NM=0,f={q:'',loc:'',cat:'',open:0,top:0,off:0};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const icons=()=>{try{window.lucide&&lucide.createIcons()}catch(e){}};
+const two=n=>String(n).padStart(2,'0');
+const isoD=d=>d.getFullYear()+'-'+two(d.getMonth()+1)+'-'+two(d.getDate());
+const today=()=>isoD(new Date());
+const isExp=(b,T)=>b.st||(b.exp&&b.exp<(T||today()));
+const nowMin=()=>{const d=new Date();return d.getHours()*60+d.getMinutes()};
+const inR=(m,s,e)=>s<e?m>=s&&m<e:m>=s||m<e;
+
+/* ---------- parsing ---------- */
+const ALIAS={name:['name','businessname','business','shopname','companyname','title'],category:['category','categories','type','cat'],location:['location','town','place','city','area'],phone:['phone','mobile','phonenumber','mobilenumber','contact','contactnumber','call'],whatsapp:['whatsapp','whatsappnumber','wa'],instagram:['instagram','insta','ig','instagramid'],desc:['services','service','description','about','details'],logo:['logo','logourl','logoimage'],banner:['banner','bannerurl','bannerimage'],rating:['rating','stars'],reviews:['reviews','reviewcount','totalreviews'],map:['maplink','map','googlemap','directions','mapurl'],timings:['timings','timing','hours','openinghours'],offer:['offer','discount','deal'],gallery:['gallery','photos','images'],featured:['featured'],verified:['verified'],status:['status'],expiry:['expirydate','expiry','expires','validtill','validuntil','renewaldate']};
+const norm=s=>String(s).toLowerCase().replace(/[^a-z0-9]/g,'');
+const tc=s=>String(s).trim().replace(/\s+/g,' ').toLowerCase().replace(/(^|[\s\-\/(])(\p{L})/gu,(m,a,b)=>a+b.toUpperCase());
+const yes=v=>/^(yes|y|true|1)$/i.test(String(v).trim());
+function pd(v){
+ if(v===''||v==null)return '';
+ if(typeof v==='number'){const d=new Date(Math.round((v-25569)*864e5));return isNaN(d)?'':d.toISOString().slice(0,10)}
+ const s=String(v).trim(),m=s.match(/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{2,4})$/);
+ if(m){let y=+m[3];if(y<100)y+=2000;return y+'-'+two(+m[2])+'-'+two(+m[1])}
+ if(/^\d{4}-\d{2}-\d{2}/.test(s))return s.slice(0,10);
+ const d=new Date(s);return isNaN(d)?'':isoD(d);
+}
+function ph(v){let d=String(v).replace(/\D/g,'').replace(/^00/,'');if(d.length===11&&d[0]==='0')d=d.slice(1);if(d.length===10)d='91'+d;return d.length>=11&&d.length<=15?d:''}
+function ig(v){let s=String(v).trim();if(!s)return '';if(/^https?:\/\//i.test(s))return s.replace(/^http:/i,'https:');s=s.replace(/^(www\.)?instagram\.com\//i,'').replace(/^@/,'').split(/[\/?]/)[0];return /^[\w.]+$/.test(s)?'https://instagram.com/'+s:''}
+const url=v=>{const s=String(v).trim();return /^https?:\/\//i.test(s)?s.replace(/^http:/i,'https:'):''};
+const mapl=v=>{const s=String(v).trim();return !s?'':/^https?:\/\//i.test(s)?url(s):'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(s)};
+function pt(s){
+ const m=String(s).match(/(\d{1,2})(?::(\d{2}))?\s*(am|pm)?\s*(?:-|–|—|to)\s*(\d{1,2})(?::(\d{2}))?\s*(am|pm)?/i);if(!m)return null;
+ const h=(x,mi,ap)=>{let v=+x;if(ap){ap=ap.toLowerCase();if(ap==='pm'&&v<12)v+=12;if(ap==='am'&&v===12)v=0}return v*60+(+mi||0)};
+ const a=h(m[1],m[2],m[3]),b=h(m[4],m[5],m[6]);return a>1440||b>1440?null:[a,b];
+}
+function build(rows){
+ const seen=new Set(),out=[],bad=[];let dup=0;
+ rows.forEach((r,i)=>{
+  const k={};for(const x in r)k[norm(x)]=r[x];
+  const g=n=>{for(const a of ALIAS[n])if(String(k[a]??'').trim())return k[a];return ''};
+  const n=String(g('name')).trim().replace(/\s+/g,' ');if(!n)return;
+  const c=tc(g('category')),l=tc(g('location')),p=ph(String(g('phone')).split(/[,\/;]/)[0]),w=ph(String(g('whatsapp')).split(/[,\/;]/)[0])||p;
+  const rr=g('rating'),rat=parseFloat(rr),tm=String(g('timings')).trim(),ex=g('expiry');
+  const rec={n,c:c||'Uncategorized',l,p,w,i:ig(g('instagram')),d:String(g('desc')).trim().replace(/\s+\n/g,'\n'),lg:url(g('logo')),bn:url(g('banner')),r:rat>0&&rat<=5?Math.round(rat*10)/10:0,rv:parseInt(String(g('reviews')).replace(/\D/g,''))||0,mp:mapl(g('map')),tm,of:String(g('offer')).trim(),g:String(g('gallery')).split(/[,;|\n]/).map(url).filter(Boolean),ft:yes(g('featured')),v:yes(g('verified')),st:/^(expired|inactive)$/i.test(String(g('status')).trim()),exp:pd(ex)};
+  const key=JSON.stringify(rec).toLowerCase();
+  if(seen.has(key)){dup++;return}seen.add(key);
+  const row=(r.__rowNum__+1)||i+2,t='Row '+row+' · '+n+': ';
+  if(!p&&!w)bad.push(t+'missing phone number');
+  if(!c)bad.push(t+'missing category');
+  if(!l)bad.push(t+'missing location');
+  if(String(rr).trim()&&!rec.r)bad.push(t+'rating should be 0–5');
+  if(tm&&!pt(tm))bad.push(t+'timings not readable (use 09:00-21:00)');
+  if(String(ex).trim()&&!rec.exp)bad.push(t+'expiry date not readable');
+  out.push(rec);
+ });
+ return {out,bad,dup,total:rows.length};
+}
+async function onFile(file){
+ if(!file)return;
+ $('msg').textContent='Reading '+file.name+'…';
+ try{
+  const wb=XLSX.read(await file.arrayBuffer(),{type:'array'});
+  const rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{defval:''});
+  if(!rows.length)throw new Error('The first sheet is empty.');
+  const r=build(rows);
+  if(!r.out.length)throw new Error('No rows with a business name were found. Check the column headings.');
+  recs=r.out;meta={total:r.total,dup:r.dup,issues:r.bad.slice(0,300),issueCount:r.bad.length,file:file.name};
+  prep();persist();fillLoc();f.cat='';draw();adm();
+  $('msg').textContent='Imported '+file.name+' ✓';
+ }catch(e){$('msg').innerHTML='<span style="color:#dc2626">Could not read file: '+esc(e.message||e)+'</span>'}
+}
+
+/* ---------- state ---------- */
+const cmp=(a,b)=>(b.ft-a.ft)||((b.r||0)-(a.r||0))||((b.rv||0)-(a.rv||0))||a.n.localeCompare(b.n);
+function prep(){recs.forEach(b=>{b.g=b.g||[];b.o=pt(b.tm||'');b.q=(b.n+' '+b.c+' '+b.l+' '+b.d+' '+(b.of||'')).toLowerCase()});recs.sort(cmp);recs.forEach((b,i)=>b.id=i)}
+const strip=b=>{const {q,o,id,...r}=b;return r};
+function persist(){try{localStorage.setItem('dir_v2',JSON.stringify({recs:recs.map(strip),meta,cfg}))}catch(e){$('msg').textContent='Note: browser storage is full, so this upload will not persist after reload.'}}
+function waLink(){return cfg.wa?'https://wa.me/'+cfg.wa+'?text='+encodeURIComponent('Hi, I would like to list my business in '+cfg.title+'.'):''}
+function setCfg(){
+ $('title').textContent=cfg.title;document.title=cfg.title;
+ const u=waLink(),c=$('cta');if(u){c.href=u;c.style.display=''}else c.style.display='none';
+ $('foot').innerHTML=(u?'<a class="underline" target="_blank" rel="noopener" href="'+esc(u)+'">List your business</a> · ':'')+esc(cfg.title);
+}
+
+/* ---------- cards ---------- */
+const initials=n=>n.split(/\s+/).filter(Boolean).slice(0,2).map(w=>[...w][0]).join('').toUpperCase();
+const hue=n=>[...n].reduce((a,c)=>a+c.charCodeAt(0)*37,0)%360;
+const av=(b,s)=>'<div class="av" style="width:'+s+'px;height:'+s+'px;font-size:'+Math.round(s*.38)+'px;background:hsl('+hue(b.n)+',50%,38%)">'+esc(initials(b.n))+(b.lg?'<img data-k="logo" loading="lazy" src="'+esc(b.lg)+'" alt="">':'')+'</div>';
+const stat=b=>{if(!b.o)return '';const o=inR(NM,b.o[0],b.o[1]);return '<span class="op '+(o?'on':'off')+'" data-o="'+b.o+'">'+(o?'Open Now':'Closed')+'</span>'};
+function acts(b,big){
+ const m=encodeURIComponent('Hi, I found '+b.n+' in the local business directory and would like to know more.');
+ const a=(cls,href,ic,lb)=>'<a class="act '+cls+'" href="'+href+'" target="_blank" rel="noopener"><i data-lucide="'+ic+'" class="w-4 h-4"></i><span class="lb">'+lb+'</span></a>';
+ return '<div class="acts'+(big?' big':'')+'">'
+ +(b.p?'<a class="act ph" href="tel:+'+b.p+'"><i data-lucide="phone" class="w-4 h-4"></i><span class="lb">Call</span></a>':'')
+ +(b.w?a('wa','https://wa.me/'+b.w+'?text='+m,'message-circle','WhatsApp'):'')
+ +(b.mp?a('mp',esc(b.mp),'map-pin','Directions'):'')
+ +(b.i?a('ig',esc(b.i),'instagram','Instagram'):'')
+ +'<button class="act" data-sh="'+b.id+'"><i data-lucide="share-2" class="w-4 h-4"></i><span class="lb">Share</span></button></div>';
+}
+const badges=b=>(b.r?'<span class="rt">'+b.r.toFixed(1)+' ★'+(b.rv?' ('+b.rv+')':'')+'</span>':'')+(b.v?'<span class="vb"><i data-lucide="badge-check" class="w-4 h-4"></i>Verified</span>':'')+(b.ft?'<span class="ftd">Featured</span>':'')+stat(b);
+const tags=b=>'<span class="tag">'+esc(b.c)+'</span>'+(b.l?'<span class="tag"><i data-lucide="map-pin" class="w-3 h-3"></i>'+esc(b.l)+'</span>':'');
+function card(b){
+ return '<article class="card" data-i="'+b.id+'" style="cursor:pointer">'
+ +(b.bn?'<img data-k="banner" loading="lazy" decoding="async" src="'+esc(b.bn)+'" alt="" style="display:block;width:calc(100% + 28px);height:96px;object-fit:cover;margin:-14px -14px 10px">':'')
+ +(b.of?'<div class="rib"><i data-lucide="tag" class="w-3 h-3 flex-none"></i><span>'+esc(b.of)+'</span></div>':'')
+ +'<div class="ch flex gap-3">'+av(b,48)+'<div class="min-w-0 flex-1"><h3 class="font-semibold leading-snug">'+esc(b.n)+'</h3><div class="cb flex flex-wrap items-center gap-1.5 mt-1.5">'+badges(b)+tags(b)+'</div></div></div>'
+ +(b.d?'<p class="cd text-sm mt-2 mu line-clamp-2">'+esc(b.d)+'</p>':'')+acts(b)+'</article>';
+}
+function openSheet(b){
+ const ph=[b.bn,...b.g].filter((u,i,a)=>u&&a.indexOf(u)===i);
+ $('sp').innerHTML='<button id="x" class="absolute top-3 right-3 z-10 rounded-full p-1.5" style="background:var(--card);border:1px solid var(--bd)" aria-label="Close"><i data-lucide="x" class="w-5 h-5"></i></button>'
+ +(ph.length?'<div class="flex gap-2 overflow-x-auto no-sb px-4 pt-4" style="scroll-snap-type:x mandatory">'+ph.map(u=>'<img data-k="gal" loading="lazy" src="'+esc(u)+'" alt="" class="flex-none rounded-xl object-cover" style="width:82%;height:200px;scroll-snap-align:center">').join('')+'</div>':'')
+ +'<div class="p-4" style="padding-bottom:calc(1.5rem + env(safe-area-inset-bottom,0px))"><div class="flex gap-3 items-center">'+av(b,56)+'<div class="min-w-0"><h2 class="font-bold text-xl leading-tight">'+esc(b.n)+'</h2></div></div>'
+ +'<div class="flex flex-wrap items-center gap-1.5 mt-3">'+badges(b)+tags(b)+'</div>'
+ +(b.of?'<div class="mt-3 rounded-xl p-3 text-sm font-semibold" style="background:#dc2626;color:#fff">🔥 '+esc(b.of)+'</div>':'')
+ +(b.tm?'<p class="mt-3 text-sm"><i data-lucide="clock" class="w-4 h-4 inline mr-1"></i>'+esc(b.tm)+'</p>':'')
+ +(b.d?'<h4 class="font-semibold mt-4">Services</h4><p class="text-sm mt-1 mu" style="white-space:pre-line">'+esc(b.d)+'</p>':'')
+ +acts(b,1)+'</div>';
+ $('sheet').classList.remove('hidden');$('sp').scrollTop=0;document.body.style.overflow='hidden';icons();
+}
+const closeSheet=()=>{$('sheet').classList.add('hidden');document.body.style.overflow=''};
+function openUrl(u){const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';a.click()}
+async function share(b){
+ const text=b.n+(b.l?' – '+b.l:'')+(b.of?' · '+b.of:''),link=location.href.split('#')[0];
+ if(navigator.share){try{await navigator.share({title:b.n,text,url:link});return}catch(e){if(e&&e.name==='AbortError')return}}
+ openUrl('https://wa.me/?text='+encodeURIComponent(text+' '+link));
+}
+
+/* ---------- list ---------- */
+const pill=(a,v,l,on)=>'<button class="pill'+(on?' on':'')+'" data-'+a+'="'+esc(v)+'">'+esc(l)+'</button>';
+function fillLoc(){
+ const T=today(),ls=[...new Set(recs.filter(b=>!isExp(b,T)).map(b=>b.l).filter(Boolean))].sort();
+ $('loc').innerHTML='<option value="">All Locations</option>'+ls.map(l=>'<option>'+esc(l)+'</option>').join('');
+ $('loc').value=ls.includes(f.loc)?f.loc:'';f.loc=$('loc').value;
+}
+function draw(){
+ const T=today(),q=f.q.trim().toLowerCase();NM=nowMin();
+ const base=recs.filter(b=>!isExp(b,T)&&(!f.loc||b.l===f.loc)&&(!q||b.q.includes(q))&&(!f.open||(b.o&&inR(NM,b.o[0],b.o[1])))&&(!f.top||b.r>=4)&&(!f.off||b.of));
+ const cnt={};base.forEach(b=>cnt[b.c]=(cnt[b.c]||0)+1);
+ if(f.cat&&!cnt[f.cat])cnt[f.cat]=0;
+ const cats=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]||a.localeCompare(b)),sl=$('pills').scrollLeft;
+ $('pills').innerHTML=pill('t','open','Open Now',f.open)+pill('t','top','Top Rated 4★+',f.top)+pill('t','off','Offers',f.off)
+  +'<span style="flex:none;border-left:1px solid var(--bd)"></span>'+pill('c','','All ('+base.length+')',!f.cat)+cats.map(c=>pill('c',c,c+' ('+cnt[c]+')',f.cat===c)).join('');
+ $('pills').scrollLeft=sl;
+ cur=f.cat?base.filter(b=>b.c===f.cat):base;shown=0;$('grid').innerHTML='';more();
+}
+function more(){
+ const part=cur.slice(shown,shown+30);
+ $('grid').insertAdjacentHTML('beforeend',part.map(card).join(''));shown+=part.length;
+ const left=cur.length-shown;
+ $('more').innerHTML=left>0?'<button id="mb" class="btn sec">Load more ('+left+' left)</button>':cur.length?'':'<p class="mu">'+(recs.length?'No businesses match these filters.':PUBLIC?'No businesses listed yet.':'No directory data yet. Upload your Excel file in the Admin panel above.')+'</p>';
+ icons();
+}
+function tick(){NM=nowMin();document.querySelectorAll('[data-o]').forEach(e=>{const [s,t]=e.dataset.o.split(',').map(Number),o=inR(NM,s,t);e.className='op '+(o?'on':'off');e.textContent=o?'Open Now':'Closed'})}
+
+/* ---------- admin ---------- */
+function adm(){
+ const T=today(),d7=new Date();d7.setDate(d7.getDate()+7);const L=isoD(d7);
+ const act=recs.filter(b=>!isExp(b,T)),exp=recs.filter(b=>isExp(b,T)),soon=act.filter(b=>b.exp&&b.exp<=L);
+ const s=(v,l)=>'<div class="stat"><b>'+v+'</b><span>'+l+'</span></div>';
+ $('sum').innerHTML=recs.length?'<div class="grid grid-cols-3 sm:grid-cols-4 gap-2">'+s(meta.total??recs.length,'Total rows')+s(act.length,'Active')+s(exp.length,'Expired / hidden')+s(act.filter(b=>b.ft).length,'Featured')+s(new Set(act.map(b=>b.c)).size,'Categories')+s(soon.length,'Expiring in 7 days')+s(meta.dup||0,'Duplicates removed')+s(meta.issueCount||0,'Warnings')+'</div>':'';
+ const li=(b,t)=>'<li class="flex justify-between gap-2"><span>'+esc(b.n)+' <span class="mu">· '+esc(t)+'</span></span>'+(b.p?'<a class="underline flex-none" href="tel:+'+b.p+'">Call</a>':'')+'</li>';
+ const det=(t,items,open)=>items.length?'<details class="mt-2"'+(open?' open':'')+'><summary class="font-semibold cursor-pointer">'+t+' ('+items.length+')</summary><ul class="text-sm mt-2 space-y-1">'+items.slice(0,200).join('')+(items.length>200?'<li class="mu">+'+(items.length-200)+' more</li>':'')+'</ul></details>':'';
+ $('lists').innerHTML=det('Needs renewal',exp.map(b=>li(b,b.st?'Marked expired/inactive':'Expired '+b.exp)),1)+det('Expiring within 7 days',soon.map(b=>li(b,'Expires '+b.exp)),1)
+  +(meta.issueCount?det('Missing-data warnings',[...meta.issues.map(x=>'<li>'+esc(x)+'</li>'),...(meta.issueCount>meta.issues.length?['<li class="mu">+'+(meta.issueCount-meta.issues.length)+' more</li>']:[])]):'');
+ icons();
+}
+async function save(name,data,type){
+ try{const d=window.claude&&await claude.use('downloads');if(d){await d.save({filename:name,data});return}}catch(e){if(e&&e.code==='declined')return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;a.click();
+}
+function template(){
+ const Y=(new Date().getFullYear()+1),P=(s,w,h)=>'https://picsum.photos/seed/'+s+'/'+w+'/'+h;
+ const rows=[
+ {Name:'Fresh Bake Bakery',Category:'Food & Bakery',Location:'Kochi',Phone:'98470 12345',WhatsApp:'9847012345',Instagram:'@freshbake',Services:'Cakes, breads, custom party orders and same-day delivery',Logo:'',Banner:P('bakery',800,300),Rating:4.8,Reviews:140,'Map Link':'https://maps.google.com/?q=Kochi',Timings:'09:00-21:00',Offer:'10% off on birthday cakes',Gallery:P('cake1',800,600)+', '+P('cake2',800,600),Featured:'Yes',Verified:'Yes',Status:'Active','Expiry Date':Y+'-12-31'},
+ {Name:'Royal Textiles',Category:'textiles',Location:'Thrissur',Phone:'+91 98950-67890',WhatsApp:'',Instagram:'https://instagram.com/royaltextiles',Services:'Sarees, kids wear, school uniforms, bulk orders',Logo:P('royal',200,200),Banner:'',Rating:4.5,Reviews:86,'Map Link':'Royal Textiles, Round South, Thrissur',Timings:'10:00-20:30',Offer:'',Gallery:'',Featured:'No',Verified:'Yes',Status:'Active','Expiry Date':'31/12/'+Y},
+ {Name:'City Auto Care',Category:'Automobile',Location:'kochi ',Phone:'9744011223',WhatsApp:'9744011223',Instagram:'',Services:'Car wash, servicing and doorstep pickup',Logo:'',Banner:'',Rating:3.9,Reviews:22,'Map Link':'',Timings:'08:00-18:00',Offer:'Free wash with every service',Gallery:'',Featured:'No',Verified:'No',Status:'Active','Expiry Date':''},
+ {Name:'Green Leaf Pharmacy',Category:'Healthcare',Location:'Aluva',Phone:'0484 2345678',WhatsApp:'',Instagram:'greenleafpharma',Services:'24x7 medicines and free home delivery',Logo:'',Banner:P('pharmacy',800,300),Rating:4.7,Reviews:203,'Map Link':'https://maps.google.com/?q=Aluva',Timings:'00:00-23:59',Offer:'',Gallery:'',Featured:'Yes',Verified:'Yes',Status:'Active','Expiry Date':(Y+1)+'-01-15'},
+ {Name:'Old Town Tailors',Category:'Textiles',Location:'Thrissur',Phone:'9633099887',WhatsApp:'',Instagram:'',Services:'Stitching and alterations',Logo:'',Banner:'',Rating:4.1,Reviews:15,'Map Link':'',Timings:'10:00-19:00',Offer:'',Gallery:'',Featured:'No',Verified:'No',Status:'Expired','Expiry Date':'2025-06-30'}];
+ const ws=XLSX.utils.json_to_sheet(rows);ws['!cols']=[22,16,12,16,14,28,40,28,28,8,9,30,12,26,40,9,9,9,12].map(w=>({wch:w}));
+ const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Businesses');
+ save('business-directory-template.xlsx',XLSX.write(wb,{bookType:'xlsx',type:'array'}),'application/octet-stream');
+}
+function exportSite(){
+ const T=today(),live=recs.filter(b=>!isExp(b,T)).map(strip);
+ if(!live.length){$('msg').textContent='Nothing to export yet. Upload an Excel file with active listings first.';return}
+ const D=sane(cfg),rootHtml=ROOT_HTML.replace('<div id="grid" class="','<div id="grid" data-layout="'+D.layout+'" class="');
+ const data=JSON.stringify({title:cfg.title,wa:cfg.wa,cfg:Object.assign({},cfg),recs:live}).replace(/</g,'\\u003c');
+ const html='<!DOCTYPE html><html lang="en"'+rootAttrs(D)+'><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>'+esc(cfg.title)+'</title>'
+ +'<script src="https://cdn.tailwindcss.com/3.4.17"><\/script><script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js"><\/script>'
+ +'<style>'+$('app-css').textContent+'</style></head><body data-layout="'+D.layout+'" data-header="'+D.header+'" data-font="'+D.font+'">'+rootHtml+'<script>window.__DIR__='+data+';<\/script><script>'+$('app-js').textContent+'<\/script></body></html>';
+ save('index.html',html,'text/html');
+ $('msg').textContent='Exported '+live.length+' active listings. Upload index.html to your hosting or GitHub Pages.';
+}
+
+/* ---------- design studio ---------- */
+const DEF={theme:'teal',customColor:'',mode:'auto',layout:'grid',header:'standard',font:'system',tagline:''};
+const THEMES=[['teal','Classic Teal','#0f766e','#2dd4bf'],['indigo','Royal Indigo','#4338ca','#818cf8'],['emerald','Kerala Emerald','#047857','#34d399'],['orange','Sunset Orange','#ea580c','#fb923c'],['crimson','Ruby Crimson','#be123c','#fb7185'],['gold','Royal Gold','#b45309','#fbbf24'],['ocean','Ocean Blue','#0369a1','#38bdf8'],['slate','Minimal Slate','#334155','#94a3b8']];
+const OPTS={
+ mode:[['auto','Auto','System default'],['light','Force Light',''],['dark','Force Dark','']],
+ layout:[['grid','Classic Card Grid','Default · 3-column cards'],['list','Compact List View','Fast rows, icon buttons'],['showcase','Visual Showcase Cards','Big covers, pill buttons'],['soft','Soft Elevated Modern','Borderless, soft shadows'],['yellow','Yellow-Pages Bordered','2px borders, header strip']],
+ header:[['standard','Standard Sticky Header','Default'],['branded','Branded Accent Header','Colored bar + tagline'],['compact','Compact Mobile Header','Saves vertical space']],
+ font:[['system','System Clean','Default'],['rounded','Modern Rounded',''],['editorial','Classic Editorial','']]};
+const FONTFAM={system:'system-ui,sans-serif',rounded:"Nunito,ui-rounded,system-ui,sans-serif",editorial:"'Playfair Display',Georgia,serif"};
+const FONTURL={rounded:'https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap',editorial:'https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Source+Serif+4:wght@400;500;600;700&display=swap'};
+const THUMB={grid:'<path d="M1 1h10v11H1zM13 1h10v11H13zM25 1h10v11H25zM1 14h10v11H1zM13 14h10v11H13zM25 14h10v11H25z"/>',list:'<path d="M1 1h34v4.5H1zM1 7.5h34v4.5H1zM1 14h34v4.5H1zM1 20.5h34v4.5H1z"/>',showcase:'<path d="M1 1h16v24H1zM19 1h16v24H19z"/><path fill="currentColor" opacity=".35" d="M1 1h16v12H1zM19 1h16v12H19z"/>',soft:'<rect x="1" y="2" width="16" height="22" rx="6"/><rect x="19" y="2" width="16" height="22" rx="6"/>',yellow:'<path stroke-width="2.4" d="M1 1h16v24H1zM19 1h16v24H19zM1 8h16M19 8h16"/>'};
+const hexOk=s=>/^#[0-9a-f]{6}$/i.test(s||'');
+function lum(h){const c=[1,3,5].map(i=>{const v=parseInt(h.substr(i,2),16)/255;return v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*c[0]+.7152*c[1]+.0722*c[2]}
+const onColor=h=>{const L=lum(h);return 1.05/(L+.05)>=(L+.05)/.056?'#ffffff':'#0b1220'};
+function sane(c){
+ c=c||{};const d={};for(const k in DEF)d[k]=typeof c[k]==='string'?c[k]:DEF[k];
+ if(!hexOk(d.customColor))d.customColor='';
+ if(d.theme==='custom'?!d.customColor:!THEMES.some(t=>t[0]===d.theme))d.theme='teal';
+ for(const k in OPTS)if(!OPTS[k].some(o=>o[0]===d[k]))d[k]=DEF[k];
+ d.tagline=d.tagline.slice(0,80);return d;
+}
+function ensureFont(k){const u=FONTURL[k];if(!u||document.querySelector('link[data-font="'+k+'"]'))return;const l=document.createElement('link');l.rel='stylesheet';l.href=u;l.dataset.font=k;document.head.appendChild(l)}
+function applyDesign(c){
+ const d=sane(c||cfg),R=document.documentElement,B=document.body;
+ if(d.theme==='teal')R.removeAttribute('data-palette');else R.setAttribute('data-palette',d.theme);
+ if(d.theme==='custom'){R.style.setProperty('--ac',d.customColor);R.style.setProperty('--on',onColor(d.customColor))}else{R.style.removeProperty('--ac');R.style.removeProperty('--on')}
+ if(d.mode==='auto')R.removeAttribute('data-theme');else R.setAttribute('data-theme',d.mode);
+ B.dataset.layout=d.layout;B.dataset.header=d.header;B.dataset.font=d.font;$('grid').dataset.layout=d.layout;
+ $('tagline').textContent=d.tagline;ensureFont(d.font);
+}
+const rootAttrs=d=>(d.theme!=='teal'?' data-palette="'+d.theme+'"':'')+(d.mode!=='auto'?' data-theme="'+d.mode+'"':'')+(d.theme==='custom'?' style="--ac:'+d.customColor+';--on:'+onColor(d.customColor)+'"':'');
+let dT;
+function syncStudio(keep){
+ const d=sane(cfg),t=THEMES.find(x=>x[0]===d.theme);
+ document.querySelectorAll('#dsnBody [data-d]').forEach(b=>b.classList.toggle('sel',d[b.dataset.d]===b.dataset.v));
+ $('ccW').classList.toggle('sel',d.theme==='custom');
+ $('cc').value=d.theme==='custom'?d.customColor:(t?t[2]:'#0f766e');
+ $('ccH').textContent=d.theme==='custom'?d.customColor+' · auto '+(onColor(d.customColor)==='#ffffff'?'white':'dark')+' text':'Pick any brand color';
+ if(!keep)$('tagIn').value=d.tagline;
+}
+function commit(keep){applyDesign(cfg);syncStudio(keep);clearTimeout(dT);dT=setTimeout(persist,300)}
+function initStudio(){
+ const o=(k,v,l,s,pre,st)=>'<button type="button" class="dopt" data-d="'+k+'" data-v="'+v+'">'+(pre||'')+'<span class="min-w-0"><span class="block"'+(st?' style="font-family:'+st+'"':'')+'>'+esc(l)+'</span>'+(s?'<small>'+esc(s)+'</small>':'')+'</span></button>';
+ const g=(t,cols,body)=>'<div class="dgrp"><h4>'+t+'</h4><div class="grid gap-2 '+cols+'">'+body+'</div></div>';
+ const th=THEMES.map((t,i)=>o('theme',t[0],t[1],i?'':'Default','<span class="dsw" style="background:linear-gradient(135deg,'+t[2]+' 50%,'+t[3]+' 50%)"></span>')).join('');
+ const mp=k=>OPTS[k].map(x=>o(k,x[0],x[1],x[2],k==='layout'?'<svg viewBox="0 0 36 26" width="36" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">'+THUMB[x[0]]+'</svg>':'',k==='font'?FONTFAM[x[0]]:'')).join('');
+ $('dsnBody').innerHTML='<p class="text-xs mu mt-2">Changes apply instantly and save automatically. Collapse this panel to see the full directory.</p>'
+  +g('Color theme','grid-cols-2 sm:grid-cols-4',th)
+  +'<div class="flex items-center gap-2 mt-2"><label id="ccW" class="dopt flex-1"><input type="color" id="cc" value="#0f766e" style="width:34px;height:28px;padding:0;border:0;background:none;flex:none"><span class="min-w-0"><span class="block">Custom accent color</span><small id="ccH">Pick any brand color</small></span></label><button type="button" id="ccR" class="btn sec" style="padding:8px 12px">Reset</button></div>'
+  +g('Light / Dark mode','grid-cols-3',mp('mode'))
+  +g('Card &amp; layout style','grid-cols-1 sm:grid-cols-2',mp('layout'))
+  +g('Header style','grid-cols-1 sm:grid-cols-3',mp('header'))
+  +'<input id="tagIn" class="inp mt-2" maxlength="80" placeholder="Tagline for Branded header, e.g. Nilambur &amp; Malappuram Local Directory">'
+  +g('Typography','grid-cols-1 sm:grid-cols-3',mp('font'))
+  +'<button type="button" id="dRst" class="btn sec mt-3" style="width:100%">Reset design to default</button>';
+ $('dsnBody').onclick=e=>{const b=e.target.closest('[data-d]');if(!b)return;cfg[b.dataset.d]=b.dataset.v;commit()};
+ $('cc').oninput=e=>{cfg.customColor=e.target.value;cfg.theme='custom';commit()};
+ $('ccR').onclick=()=>{cfg.theme='teal';cfg.customColor='';commit()};
+ $('tagIn').oninput=e=>{cfg.tagline=e.target.value.trim();commit(1)};
+ $('dRst').onclick=()=>{Object.assign(cfg,DEF);commit()};
+ syncStudio();
+}
+
+/* ---------- init ---------- */
+(function(){
+ document.addEventListener('error',e=>{const t=e.target;if(t&&t.tagName==='IMG'&&t.dataset.k)t.remove()},true);
+ if(PUBLIC){recs=window.__DIR__.recs;cfg=Object.assign(cfg,window.__DIR__.cfg||{});cfg.title=window.__DIR__.title||cfg.title;cfg.wa=window.__DIR__.wa||'';$('admin').remove();$('adminBtn').remove()}
+ else{
+  try{const s=JSON.parse(localStorage.getItem('dir_v2')||'null');if(s&&s.recs){recs=s.recs;meta=s.meta||{};cfg=Object.assign(cfg,s.cfg||{})}}catch(e){}
+  $('adminBtn').onclick=()=>{$('admin').classList.toggle('hidden');adm()};
+  $('file').onchange=e=>{onFile(e.target.files[0]);e.target.value=''};
+  const dz=$('drop');dz.ondragover=e=>e.preventDefault();dz.ondrop=e=>{e.preventDefault();onFile(e.dataTransfer.files[0])};
+  $('tpl').onclick=template;$('exp').onclick=exportSite;initStudio();
+  $('siteTitle').value=cfg.title;$('waNum').value=cfg.wa;
+  $('siteTitle').oninput=e=>{cfg.title=e.target.value.trim()||'Local Business Directory';setCfg();persist()};
+  $('waNum').oninput=e=>{cfg.wa=ph(e.target.value);setCfg();persist()};
+ }
+ applyDesign(cfg);setCfg();prep();fillLoc();
+ let t;$('q').oninput=e=>{clearTimeout(t);t=setTimeout(()=>{f.q=e.target.value;draw()},150)};
+ $('loc').onchange=e=>{f.loc=e.target.value;draw()};
+ $('pills').onclick=e=>{const b=e.target.closest('button');if(!b)return;if('t' in b.dataset)f[b.dataset.t]=f[b.dataset.t]?0:1;else if('c' in b.dataset)f.cat=b.dataset.c;draw()};
+ $('more').onclick=e=>{if(e.target.closest('#mb'))more()};
+ $('grid').onclick=e=>{const s=e.target.closest('[data-sh]');if(s){share(recs[+s.dataset.sh]);return}if(e.target.closest('a'))return;const c=e.target.closest('article');if(c)openSheet(recs[+c.dataset.i])};
+ $('sp').onclick=e=>{const s=e.target.closest('[data-sh]');if(s){share(recs[+s.dataset.sh]);return}if(e.target.closest('#x'))closeSheet()};
+ $('bk').onclick=closeSheet;document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
+ setInterval(tick,60000);
+ draw();if(!PUBLIC&&!recs.length)$('admin').classList.remove('hidden');
+ icons();
+})();
+</script></body></html>
